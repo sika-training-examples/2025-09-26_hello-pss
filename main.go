@@ -1,17 +1,12 @@
 package main
 
 import (
-	"fmt"
-	"net/http"
+	"os"
+
+	"github.com/sikalabs/hello-world-server/pkg/server"
 )
 
 func main() {
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprintf(w, "<h1>Hello PSS.sk!</h1>\n")
-	})
-
-	fmt.Println("Listen on 0.0.0.0:8000, see: http://127.0.0.1:8000")
-	if err := http.ListenAndServe(":8000", nil); err != nil {
-		fmt.Println("Error starting server:", err)
-	}
+	os.Setenv("TEXT", "Hello PSS!")
+	server.Server()
 }
