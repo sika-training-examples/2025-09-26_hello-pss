@@ -7,7 +7,7 @@ import (
 
 func main() {
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprintf(w, "Hello PSS.sk!\n")
+		fmt.Fprintf(w, "<h1>Hello PSS.sk!</h1>\n")
 	})
 
 	fmt.Println("Listen on 0.0.0.0:8000, see: http://127.0.0.1:8000")
